@@ -40,8 +40,6 @@ public class TextBoxTests extends TestBase {    //extends TestBase - чтобы 
     void onlyRequiredFieldSuccesfulTest2() {
         String userName = "Artyom76";
         String userEmail = "Artyom76@gmail.com";
-        String currentAddress = "Yaroslavl'";
-        String permanentAddress = "Danilov";
 
         open("/text-box");
 
@@ -68,7 +66,7 @@ public class TextBoxTests extends TestBase {    //extends TestBase - чтобы 
         $("[id=permanentAddress]").setValue(permanentAddress);
 
         $("[id=submit]").click();
-        $("#userEmail").shouldHave(Condition.cssClass("field-error")); // проверяю что есть ошибка ..
+        $("#userEmail").shouldHave(Condition.cssClass("field-error")); // проверяю что есть ошибка
     }
 
 }
