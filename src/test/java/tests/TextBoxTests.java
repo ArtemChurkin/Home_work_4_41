@@ -1,26 +1,34 @@
 package tests;
 
 import com.codeborne.selenide.Condition;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
+import static testdata.TestData.*;
 
-/**
- *
- */
-public class TextBoxTests extends TestBase {    //extends TestBase - чтобы класс видел TestBase
+public class TextBoxTests extends TestBase { //extends TestBase - чтобы класс видел TestBase
 
-
+//    String userName;
+//    String userEmail;
+//    String userErrorEmail;
+//    String currentAddress;
+//    String permanentAddress;
+//
+//    @BeforeEach
+//    public void setup(){
+//        userName = "Artyom76";
+//        userEmail = "Artyom76@gmail.com";
+//        userErrorEmail = "Artyom76gmail.com";
+//        currentAddress = "Yaroslavl'";
+//        permanentAddress = "Danilov";
+//    }
 
     @Test
     void succesfulFillFormTest(){
-        String userName = "Artyom76";
-        String userEmail = "Artyom76@gmail.com";
-        String currentAddress = "Yaroslavl'";
-        String permanentAddress = "Danilov";
 
         open("/text-box");
 
@@ -38,8 +46,6 @@ public class TextBoxTests extends TestBase {    //extends TestBase - чтобы 
     }
     @Test
     void onlyRequiredFieldSuccesfulTest2() {
-        String userName = "Artyom76";
-        String userEmail = "Artyom76@gmail.com";
 
         open("/text-box");
 
@@ -53,15 +59,11 @@ public class TextBoxTests extends TestBase {    //extends TestBase - чтобы 
     }
     @Test
     void firstNegativeTest(){
-        String userName = "Artyom76";
-        String userEmail = "Artyom76gmail.com";
-        String currentAddress = "Yaroslavl'";
-        String permanentAddress = "Danilov";
 
         open("/text-box");
 
         $("[id=userName]").setValue(userName);
-        $("[id=userEmail]").setValue(userEmail); // Невалидный email
+        $("[id=userEmail]").setValue(userErrorEmail); // Невалидный email
         $("[id=currentAddress]").setValue(currentAddress);
         $("[id=permanentAddress]").setValue(permanentAddress);
 
