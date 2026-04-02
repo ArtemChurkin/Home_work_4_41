@@ -68,7 +68,7 @@ public class TextBoxTests extends TestBase {    //extends TestBase - чтобы 
         $("[id=permanentAddress]").setValue(permanentAddress);
 
         $("[id=submit]").click();
-        $("#userEmail").shouldHave(Condition.cssClass("field-error")); // проверяю что есть ошибка
+        $("#userEmail").shouldHave(Condition.cssClass("field-error")); // проверяю что есть ошибка ..
     }
 
 }
