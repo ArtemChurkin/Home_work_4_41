@@ -8,6 +8,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Condition.cssValue;
 import static com.codeborne.selenide.Selenide.$;
+import static testdata.TestData.*;
 
 
 
@@ -18,39 +19,39 @@ public class AutomationPracticeFormTests extends TestBase {
 
         open("/automation-practice-form");
 
-        $("#firstName").setValue("Artyom");
-        $("#lastName").setValue("Churkin");
-        $("#userEmail").setValue("Artyom76@gmail.com");
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("8920111111");
+        $("#firstName").setValue(userFirstName);
+        $("#lastName").setValue(userLastName);
+        $("#userEmail").setValue(userEmail);
+        $("#genterWrapper").$(byText(userGender)).click();
+        $("#userNumber").setValue(userPhoneNumber);
         $("#dateOfBirthInput").click();
 
-        $(".react-datepicker__month-select").selectOption("December");
-        $(".react-datepicker__year-select").selectOption("1989");
+        $(".react-datepicker__month-select").selectOption(userBirthdayMonth);
+        $(".react-datepicker__year-select").selectOption(userBirthdayYear);
         $(".react-datepicker__day.react-datepicker__day--003:not(.react-datepicker__day--outside-month)").click();
 
-        $("#subjectsInput").setValue("Physics").pressEnter();
-        $("#hobbiesWrapper").$(byText("Music")).click();
-        $("#uploadPicture").uploadFromClasspath("img/123.png");
-        $("#currentAddress").setValue("Yaroslavl");
+        $("#subjectsInput").setValue(subject).pressEnter();
+        $("#hobbiesWrapper").$(byText(hobbie)).click();
+        $("#uploadPicture").uploadFromClasspath(picturePath);
+        $("#currentAddress").setValue(currentAddress);
         $("#state").click();
-        $("#react-select-3-input").setValue("NCR").pressEnter();
+        $("#react-select-3-input").setValue(state).pressEnter();
         $("#city").click();
-        $("#react-select-4-input").setValue("Delhi").pressEnter();
+        $("#react-select-4-input").setValue(city).pressEnter();
         $("#submit").click();
 
         $(".modal-dialog").should(appear);
         $("[id=example-modal-sizes-title-lg]").shouldHave(text("Thanks for submitting the form"));
-        $(".table-responsive").shouldHave(text("Artyom Churkin"));
-        $(".table-responsive").shouldHave(text("Artyom76@gmail.com"));
-        $(".table-responsive").shouldHave(text("Male"));
-        $(".table-responsive").shouldHave(text("8920111111"));
-        $(".table-responsive").shouldHave(text("03 December,1989"));
-        $(".table-responsive").shouldHave(text("Physics"));
-        $(".table-responsive").shouldHave(text("Music"));
-        $(".table-responsive").shouldHave(text("123.png"));
-        $(".table-responsive").shouldHave(text("Yaroslavl"));
-        $(".table-responsive").shouldHave(text("NCR Delhi"));
+        $(".table-responsive").shouldHave(text(userFirstName +" " + userLastName));
+        $(".table-responsive").shouldHave(text(userEmail));
+        $(".table-responsive").shouldHave(text(userGender));
+        $(".table-responsive").shouldHave(text(userPhoneNumber));
+        $(".table-responsive").shouldHave(text("03 " + userBirthdayMonth + "," + userBirthdayYear));
+        $(".table-responsive").shouldHave(text(subject));
+        $(".table-responsive").shouldHave(text(hobbie));
+        $(".table-responsive").shouldHave(text(pictureName));
+        $(".table-responsive").shouldHave(text(currentAddress));
+        $(".table-responsive").shouldHave(text(state +" " + city));
 
 
         $("#closeLargeModal").click();
@@ -60,11 +61,11 @@ public class AutomationPracticeFormTests extends TestBase {
 
         open("/automation-practice-form");
 
-        $("#firstName").setValue("Artyom");
-        $("#lastName").setValue("Churkin");
-        $("#userEmail").setValue("Artyom76@gmail.com");
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("8920111111");
+        $("#firstName").setValue(userFirstName);
+        $("#lastName").setValue(userLastName);
+        $("#userEmail").setValue(userEmail);
+        $("#genterWrapper").$(byText(userGender)).click();
+        $("#userNumber").setValue(userPhoneNumber);
         $("#submit").click();
         $("#closeLargeModal").click();
     }
@@ -81,25 +82,25 @@ public class AutomationPracticeFormTests extends TestBase {
     @Test
     void secondNegativeTest(){
         open("/automation-practice-form");
-        $("#firstName").setValue("Artyom");
-        $("#lastName").setValue("Churkin");
-        $("#userEmail").setValue("Artyom76gmail.com"); // Невалидный адрес почты
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("8920111111");
+        $("#firstName").setValue(userFirstName);
+        $("#lastName").setValue(userLastName);
+        $("#userEmail").setValue(userErrorEmail); // Невалидный адрес почты
+        $("#genterWrapper").$(byText(userGender)).click();
+        $("#userNumber").setValue(userPhoneNumber);
         $("#dateOfBirthInput").click();
 
-        $(".react-datepicker__month-select").selectOption("December");
-        $(".react-datepicker__year-select").selectOption("1989");
+        $(".react-datepicker__month-select").selectOption(userBirthdayMonth);
+        $(".react-datepicker__year-select").selectOption(userBirthdayYear);
         $(".react-datepicker__day.react-datepicker__day--003:not(.react-datepicker__day--outside-month)").click();
 
-        $("#subjectsInput").setValue("Physics").pressEnter();
-        $("#hobbiesWrapper").$(byText("Music")).click();
-        $("#uploadPicture").uploadFromClasspath("img/123.png");
-        $("#currentAddress").setValue("Yaroslavl");
+        $("#subjectsInput").setValue(subject).pressEnter();
+        $("#hobbiesWrapper").$(byText(hobbie)).click();
+        $("#uploadPicture").uploadFromClasspath(picturePath);
+        $("#currentAddress").setValue(currentAddress);
         $("#state").click();
-        $("#react-select-3-input").setValue("NCR").pressEnter();
+        $("#react-select-3-input").setValue(state).pressEnter();
         $("#city").click();
-        $("#react-select-4-input").setValue("Delhi").pressEnter();
+        $("#react-select-4-input").setValue(city).pressEnter();
         $("#submit").click();
 
         $("#userEmail").shouldHave(cssValue("border-color", "rgb(220, 53, 69)")); // проверяю что цвет бордера поменялся на красный
@@ -110,25 +111,25 @@ public class AutomationPracticeFormTests extends TestBase {
     @Test
     void thirdNegativeTest() {
         open("/automation-practice-form");
-        $("#firstName").setValue("Artyom");
-        $("#lastName").setValue("Churkin");
-        $("#userEmail").setValue("Artyom76@gmail.com");
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("ыуа234ап");  // Невалидный номер
+        $("#firstName").setValue(userFirstName);
+        $("#lastName").setValue(userLastName);
+        $("#userEmail").setValue(userEmail);
+        $("#genterWrapper").$(byText(userGender)).click();
+        $("#userNumber").setValue(userErrorPhoneNumber);  // Невалидный номер
         $("#dateOfBirthInput").click();
 
-        $(".react-datepicker__month-select").selectOption("December");
-        $(".react-datepicker__year-select").selectOption("1989");
+        $(".react-datepicker__month-select").selectOption(userBirthdayMonth);
+        $(".react-datepicker__year-select").selectOption(userBirthdayYear);
         $(".react-datepicker__day.react-datepicker__day--003:not(.react-datepicker__day--outside-month)").click();
 
-        $("#subjectsInput").setValue("Physics").pressEnter();
-        $("#hobbiesWrapper").$(byText("Music")).click();
-        $("#uploadPicture").uploadFromClasspath("img/123.png");
-        $("#currentAddress").setValue("Yaroslavl");
+        $("#subjectsInput").setValue(subject).pressEnter();
+        $("#hobbiesWrapper").$(byText(hobbie)).click();
+        $("#uploadPicture").uploadFromClasspath(picturePath);
+        $("#currentAddress").setValue(currentAddress);
         $("#state").click();
-        $("#react-select-3-input").setValue("NCR").pressEnter();
+        $("#react-select-3-input").setValue(state).pressEnter();
         $("#city").click();
-        $("#react-select-4-input").setValue("Delhi").pressEnter();
+        $("#react-select-4-input").setValue(city).pressEnter();
         $("#submit").click();
 
         $("#userNumber").shouldHave(cssValue("border-color", "rgb(220, 53, 69)")); // проверяю что цвет бордера поменялся на красный
