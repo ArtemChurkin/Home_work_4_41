@@ -21,6 +21,7 @@ public class TestData {
     public static String userErrorPhoneNumber = "ыуа234ап";
     public static String userBirthdayMonth = "December";
     public static String userBirthdayYear = "1989";
+    public static String userBirthDay = "03";
     public static String subject = "Physics";
     public static String hobbie = "Music";
     public static String picturePath = "img/123.png";

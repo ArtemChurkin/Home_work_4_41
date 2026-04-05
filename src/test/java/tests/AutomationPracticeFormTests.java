@@ -28,7 +28,7 @@ public class AutomationPracticeFormTests extends TestBase {
 
         $(".react-datepicker__month-select").selectOption(userBirthdayMonth);
         $(".react-datepicker__year-select").selectOption(userBirthdayYear);
-        $(".react-datepicker__day.react-datepicker__day--003:not(.react-datepicker__day--outside-month)").click();
+        $(".react-datepicker__day.react-datepicker__day--0" + userBirthDay + ":not(.react-datepicker__day--outside-month)").click();
 
         $("#subjectsInput").setValue(subject).pressEnter();
         $("#hobbiesWrapper").$(byText(hobbie)).click();
@@ -46,7 +46,7 @@ public class AutomationPracticeFormTests extends TestBase {
         $(".table-responsive").shouldHave(text(userEmail));
         $(".table-responsive").shouldHave(text(userGender));
         $(".table-responsive").shouldHave(text(userPhoneNumber));
-        $(".table-responsive").shouldHave(text("03 " + userBirthdayMonth + "," + userBirthdayYear));
+        $(".table-responsive").shouldHave(text(userBirthDay +" " + userBirthdayMonth + "," + userBirthdayYear));
         $(".table-responsive").shouldHave(text(subject));
         $(".table-responsive").shouldHave(text(hobbie));
         $(".table-responsive").shouldHave(text(pictureName));
@@ -91,7 +91,7 @@ public class AutomationPracticeFormTests extends TestBase {
 
         $(".react-datepicker__month-select").selectOption(userBirthdayMonth);
         $(".react-datepicker__year-select").selectOption(userBirthdayYear);
-        $(".react-datepicker__day.react-datepicker__day--003:not(.react-datepicker__day--outside-month)").click();
+        $(".react-datepicker__day.react-datepicker__day--0" + userBirthDay + ":not(.react-datepicker__day--outside-month)").click();
 
         $("#subjectsInput").setValue(subject).pressEnter();
         $("#hobbiesWrapper").$(byText(hobbie)).click();
@@ -120,7 +120,7 @@ public class AutomationPracticeFormTests extends TestBase {
 
         $(".react-datepicker__month-select").selectOption(userBirthdayMonth);
         $(".react-datepicker__year-select").selectOption(userBirthdayYear);
-        $(".react-datepicker__day.react-datepicker__day--003:not(.react-datepicker__day--outside-month)").click();
+        $(".react-datepicker__day.react-datepicker__day--0" + userBirthDay + ":not(.react-datepicker__day--outside-month)").click();
 
         $("#subjectsInput").setValue(subject).pressEnter();
         $("#hobbiesWrapper").$(byText(hobbie)).click();
