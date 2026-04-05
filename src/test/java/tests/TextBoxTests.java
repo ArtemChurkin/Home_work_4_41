@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
-import static testdata.TestData.*;
+import static testdata.TestData.*; // Импорт всех переменных из TestData.
 
 public class TextBoxTests extends TestBase { //extends TestBase - чтобы класс видел TestBase
 
@@ -39,10 +39,10 @@ public class TextBoxTests extends TestBase { //extends TestBase - чтобы к�
 
         $("[id=submit]").click(); // клик на кнопку Submit
 
-        $("[id=output] [id=name]").shouldHave(text("Artyom76"));    // поиск элемента внутри второго элемента с id
-        $("[id=output] [id=email]").shouldHave(text("Artyom76@gmail.com")); // Проверяем значения
-        $("[id=output] [id=currentAddress]").shouldHave(text("Yaroslavl'"));
-        $("[id=output] [id=permanentAddress]").shouldHave(text("Danilov"));
+        $("[id=output] [id=name]").shouldHave(text(userName));    // поиск элемента внутри второго элемента с id
+        $("[id=output] [id=email]").shouldHave(text(userEmail)); // Проверяем значения
+        $("[id=output] [id=currentAddress]").shouldHave(text(currentAddress));
+        $("[id=output] [id=permanentAddress]").shouldHave(text(permanentAddress));
     }
     @Test
     void onlyRequiredFieldSuccesfulTest2() {
@@ -54,8 +54,8 @@ public class TextBoxTests extends TestBase { //extends TestBase - чтобы к�
 
         $("[id=submit]").click();
 
-        $("[id=output] [id=name]").shouldHave(text("Artyom"));
-        $("[id=output] [id=email]").shouldHave(text("Artyom76@gmail.com"));
+        $("[id=output] [id=name]").shouldHave(text(userName));
+        $("[id=output] [id=email]").shouldHave(text(userEmail));
     }
     @Test
     void firstNegativeTest(){
